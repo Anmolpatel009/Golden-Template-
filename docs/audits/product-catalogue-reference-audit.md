@@ -162,28 +162,28 @@ Total scanned source files: 108
 
 ### app\admin\layout.tsx
 ```text
-   32: 
+   32:
    33:             <Link
    34:               href="/admin/products"
    35:               className="block rounded-md px-3 py-2 text-sm hover:bg-gray-100"
    36:             >
 ```
 ```text
-   39: 
+   39:
    40:             <Link
    41:               href="/admin/products/ordering"
    42:               className="ml-3 block rounded-md px-3 py-2 text-sm text-gray-600 hover:bg-gray-100"
    43:             >
 ```
 ```text
-   46: 
+   46:
    47:             <Link
    48:               href="/admin/products/product-card-modification"
    49:               className="ml-3 block rounded-md px-3 py-2 text-sm text-gray-600 hover:bg-gray-100"
    50:             >
 ```
 ```text
-   53: 
+   53:
    54:             <Link
    55:               href="/admin/products/navbar-modification"
    56:               className="ml-3 block rounded-md px-3 py-2 text-sm text-gray-600 hover:bg-gray-100"
@@ -192,7 +192,7 @@ Total scanned source files: 108
 
 ### app\admin\page.tsx
 ```text
-   59: 
+   59:
    60:         <div className="rounded-lg border bg-white p-5">
    61:           <p className="text-sm text-gray-500">Products</p>
    62:           <p className="mt-2 text-2xl font-semibold">
@@ -217,7 +217,7 @@ Total scanned source files: 108
   143:                     <p className="text-sm font-medium">
   144:                       {item.product?.name ?? "Unknown Product"}
   145:                     </p>
-  146: 
+  146:
 ```
 
 ### app\admin\bulk-orders\page.tsx
@@ -230,7 +230,7 @@ Total scanned source files: 108
 ```
 ```text
   162:                         </p>
-  163: 
+  163:
   164:                         {enquiry.product &&
   165:                           enquiry.category && (
   166:                             <p className="text-xs text-gray-500">
@@ -242,12 +242,12 @@ Total scanned source files: 108
    83:               <p className="text-gray-500">
    84:                 Interested Product
    85:               </p>
-   86: 
+   86:
 ```
 
 ### app\admin\categories\page.tsx
 ```text
-   20: 
+   20:
    21:           <p className="mt-1 text-sm text-gray-500">
    22:             Manage product categories and subcategories.
    23:           </p>
@@ -256,7 +256,7 @@ Total scanned source files: 108
 
 ### app\admin\categories\new\page.tsx
 ```text
-   18: 
+   18:
    19:         <p className="mt-1 text-sm text-gray-500">
    20:           Create a new product category.
    21:         </p>
@@ -269,14 +269,14 @@ Total scanned source files: 108
    41:           <p className="text-sm text-gray-500">
    42:             Total Products
    43:           </p>
-   44: 
+   44:
 ```
 ```text
    87:                 <tr>
    88:                   <th className="px-5 py-3 font-medium">
    89:                     Product
    90:                   </th>
-   91: 
+   91:
 ```
 ```text
   126:                       <div>
@@ -296,20 +296,20 @@ Total scanned source files: 108
 ### app\admin\inventory\[productId]\page.tsx
 ```text
    25:   }
-   26: 
+   26:
    27:   const product = Array.isArray(inventory.products)
    28:     ? inventory.products[0]
    29:     : inventory.products;
 ```
 ```text
    51:       </div>
-   52: 
+   52:
    53:       {/* Product + Stock Summary */}
    54:       <div className="rounded-lg border bg-white p-6">
    55:         <div className="mb-6">
 ```
 ```text
-   59: 
+   59:
    60:           <p className="mt-1 text-sm text-gray-500">
    61:             SKU: {product?.sku || "â€”"}
    62:           </p>
@@ -341,7 +341,7 @@ Total scanned source files: 108
 
 ### app\admin\orders\[id]\page.tsx
 ```text
-  163: 
+  163:
   164:           <p className="mt-1 text-sm text-gray-500">
   165:             Products included in this order.
   166:           </p>
@@ -352,7 +352,7 @@ Total scanned source files: 108
   173:                 <th className="px-5 py-3 font-medium">
   174:                   Product
   175:                 </th>
-  176: 
+  176:
 ```
 
 ### app\admin\products\page.tsx
@@ -365,21 +365,21 @@ Total scanned source files: 108
 ```
 ```text
    43:       : 10;
-   44: 
+   44:
    45:   const [products, categories, subcategories, catalogProductRows] = await Promise.all([
    46:     getAdminProducts({
    47:       search,
 ```
 ```text
    54:   ]);
-   55: 
+   55:
    56:   const visibleProducts = products.slice(0, visibleLimit);
    57:   const hasMoreProducts = visibleProducts.length < products.length;
    58:   const nextVisibleLimit = Math.min(visibleLimit + 10, products.length);
 ```
 ```text
    66:   const subcategoryProductCounts = new Map<string, number>();
-   67: 
+   67:
    68:   for (const product of catalogProductRows) {
    69:     if (product.category_id) {
    70:       categoryProductCounts.set(
@@ -407,7 +407,7 @@ Total scanned source files: 108
    33:             </h2>
 ```
 ```text
-   38: 
+   38:
    39:           <Link
    40:             href="/admin/products"
    41:             className="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
@@ -425,19 +425,19 @@ Total scanned source files: 108
     5:   getAdminSubcategories,
     6: } from "@/lib/admin/categories/queries";
     7: import { getAdminProduct } from "@/lib/admin/products/queries";
-    8: 
+    8:
     9: export default async function EditProductModalPage({
 ```
 ```text
    14:   const { id } = await params;
-   15: 
+   15:
    16:   const [product, categories, subcategories] = await Promise.all([
    17:     getAdminProduct(id),
    18:     getAdminCategories(),
 ```
 ```text
    20:   ]);
-   21: 
+   21:
    22:   if (!product) {
    23:     notFound();
    24:   }
@@ -447,7 +447,7 @@ Total scanned source files: 108
 ```text
     1: import { getAdminProduct, getAdminCategories, getAdminSubcategories } from "@/lib/admin/products/queries";
     2: import ProductForm from "@/components/products/ProductForm";
-    3: 
+    3:
 ```
 ```text
    21:     <div>
@@ -461,7 +461,7 @@ Total scanned source files: 108
 ```text
     1: import ProductOrderingManager from "@/components/product-ordering/ProductOrderingManager";
     2: import { getProductOrderingData } from "@/lib/admin/product-ordering/queries";
-    3: 
+    3:
 ```
 ```text
     9:     <main className="mx-auto max-w-7xl px-8 py-8">
@@ -475,7 +475,7 @@ Total scanned source files: 108
 ```text
     1: import ProductCardModificationManager from "@/components/product-card-modification/ProductCardModificationManager";
     2: import { getProductCardStyling } from "@/lib/admin/product-card-modification/queries";
-    3: 
+    3:
 ```
 
 ### app\admin\products\[id]\page.tsx
@@ -484,28 +484,28 @@ Total scanned source files: 108
     5:   getAdminSubcategories,
     6: } from "@/lib/admin/products/queries";
     7: import ProductEditForm from "@/components/products/ProductEditForm";
-    8: 
+    8:
 ```
 ```text
    14:   const { id } = await params;
-   15: 
+   15:
    16:   const [product, categories, subcategories] = await Promise.all([
    17:     getAdminProduct(id),
    18:     getAdminCategories(),
 ```
 ```text
    20:   ]);
-   21: 
+   21:
    22:   if (!product) {
    23:     notFound();
    24:   }
 ```
 ```text
-   25: 
+   25:
    26:   const inventory = Array.isArray(product.inventory)
    27:     ? product.inventory[0]
    28:     : product.inventory;
-   29: 
+   29:
 ```
 
 ### app\admin\storefront\new\page.tsx
@@ -513,7 +513,7 @@ Total scanned source files: 108
     2: import StorefrontNavCardForm from "@/components/storefront/StorefrontNavCardForm";
     3: import { getAdminCategories, getAdminSubcategories } from "@/lib/admin/categories/queries";
     4: import { getAdminProducts } from "@/lib/admin/products/queries";
-    5: 
+    5:
     6: export default async function NewStorefrontCardPage() {
 ```
 ```text
@@ -545,7 +545,7 @@ Total scanned source files: 108
     1: import { NextResponse } from "next/server";
     2: import { getAdminUser } from "@/lib/admin/auth";
     3: import { getAdminProductSuggestions } from "@/lib/admin/products/queries";
-    4: 
+    4:
     5: const noStoreHeaders = {
 ```
 ```text
@@ -557,16 +557,16 @@ Total scanned source files: 108
 ```
 ```text
    27:     }
-   28: 
+   28:
    29:     const products = await getAdminProductSuggestions(query);
-   30: 
+   30:
    31:     return NextResponse.json(
 ```
 ```text
    34:     );
    35:   } catch (error) {
    36:     console.error("ADMIN PRODUCT SUGGESTIONS ERROR:", error);
-   37: 
+   37:
    38:     return NextResponse.json(
 ```
 
@@ -579,7 +579,7 @@ Files with matches: 20
     3:   getAdminCategories,
     4:   getAdminSubcategories,
     5: } from "@/lib/admin/categories/queries";
-    6: 
+    6:
     7: export default async function CategoriesPage() {
 ```
 ```text
@@ -587,17 +587,17 @@ Files with matches: 20
    17:           <h2 className="text-2xl font-semibold">
    18:             Categories
    19:           </h2>
-   20: 
+   20:
 ```
 ```text
-   25: 
+   25:
    26:         <Link
    27:           href="/admin/categories/new"
    28:           className="rounded-md bg-black px-4 py-2 text-sm font-medium text-white"
    29:         >
 ```
 ```text
-   33: 
+   33:
    34:       <div className="space-y-6">
    35:         {categories.map((category) => {
    36:           const categorySubcategories =
@@ -608,7 +608,7 @@ Files with matches: 20
 ```text
     1: import Link from "next/link";
     2: import CategoryForm from "@/components/categories/CategoryForm";
-    3: 
+    3:
     4: export default function NewCategoryPage() {
 ```
 ```text
@@ -625,7 +625,7 @@ Files with matches: 20
     4:   getAdminCategory,
     5: } from "@/lib/admin/categories/queries";
     6: import CategoryEditForm from "@/components/categories/CategoryEditForm";
-    7: 
+    7:
 ```
 ```text
    23:       <div className="mb-8">
@@ -641,7 +641,7 @@ Files with matches: 20
     4:   getAdminCategory,
     5: } from "@/lib/admin/categories/queries";
     6: import SubcategoryForm from "@/components/categories/subcategories/SubcategoryForm";
-    7: 
+    7:
 ```
 ```text
    23:       <div className="mb-8">
@@ -651,15 +651,15 @@ Files with matches: 20
    27:         >
 ```
 ```text
-   30: 
+   30:
    31:         <h2 className="mt-4 text-2xl font-semibold">
    32:           Add Subcategory
    33:         </h2>
-   34: 
+   34:
 ```
 ```text
    42:       </div>
-   43: 
+   43:
    44:       <SubcategoryForm categoryId={category.id} />
    45:     </div>
    46:   );
@@ -682,14 +682,14 @@ Files with matches: 20
 ```
 ```text
    17:   const { id, subcategoryId } = await params;
-   18: 
+   18:
    19:   const [category, subcategory] = await Promise.all([
    20:     getAdminCategory(id),
    21:     getAdminSubcategory(subcategoryId),
 ```
 ```text
    22:   ]);
-   23: 
+   23:
    24:   if (!category || !subcategory) {
    25:     notFound();
    26:   }
@@ -700,15 +700,15 @@ Files with matches: 20
     8:   getAdminCategoryBanners,
     9: } from "@/lib/admin/collection-banners/queries";
    10: import { getAdminCategories } from "@/lib/admin/categories/queries";
-   11: 
+   11:
    12: export default async function AdminHomepagePage() {
 ```
 ```text
-   34: 
+   34:
    35:   const categoryBannerById = new Map(
    36:     categoryBanners.map((banner) => [banner.category_id, banner])
    37:   );
-   38: 
+   38:
 ```
 ```text
   191:           }}
@@ -723,7 +723,7 @@ Files with matches: 20
     9:   getAdminCategories,
    10:   getAdminSubcategories,
    11: } from "@/lib/admin/categories/queries";
-   12: 
+   12:
    13: export default async function ProductsPage({
 ```
 ```text
@@ -735,14 +735,14 @@ Files with matches: 20
 ```
 ```text
    29:     typeof params.category === "string" ? params.category : "";
-   30: 
+   30:
    31:   const subcategoryId =
    32:     typeof params.subcategory === "string"
    33:       ? params.subcategory
 ```
 ```text
    43:       : 10;
-   44: 
+   44:
    45:   const [products, categories, subcategories, catalogProductRows] = await Promise.all([
    46:     getAdminProducts({
    47:       search,
@@ -753,7 +753,7 @@ Files with matches: 20
     5:   getAdminCategories,
     6:   getAdminSubcategories,
     7: } from "@/lib/admin/categories/queries";
-    8: 
+    8:
     9: export default async function NewProductModalPage({
 ```
 ```text
@@ -777,11 +777,11 @@ Files with matches: 20
     5:   getAdminSubcategories,
     6: } from "@/lib/admin/categories/queries";
     7: import { getAdminProduct } from "@/lib/admin/products/queries";
-    8: 
+    8:
 ```
 ```text
    14:   const { id } = await params;
-   15: 
+   15:
    16:   const [product, categories, subcategories] = await Promise.all([
    17:     getAdminProduct(id),
    18:     getAdminCategories(),
@@ -810,7 +810,7 @@ Files with matches: 20
     8: import type { NavbarItem } from "@/lib/admin/navbar-modification/queries";
 ```
 ```text
-    9: 
+    9:
    10: export default async function NavbarModificationPage() {
    11:   const [categories, subcategories] = await Promise.all([
    12:     getAdminCategories(),
@@ -818,7 +818,7 @@ Files with matches: 20
 ```
 ```text
    22:     },
-   23: 
+   23:
    24:     ...categories
    25:       .filter((category) => category.is_active)
    26:       .map((category) => ({
@@ -834,13 +834,13 @@ Files with matches: 20
 ### app\admin\products\new\page.tsx
 ```text
    13:     : null;
-   14: 
+   14:
    15:   const [categories, subcategories] = await Promise.all([
    16:     getAdminCategories(),
    17:     getAdminSubcategories(),
 ```
 ```text
-   28: 
+   28:
    29:       <ProductForm
    30:         categories={categories}
    31:         subcategories={subcategories}
@@ -849,11 +849,11 @@ Files with matches: 20
 
 ### app\admin\products\ordering\page.tsx
 ```text
-    3: 
+    3:
     4: export default async function ProductOrderingPage() {
     5:   const { products, categories, subcategories, config } =
     6:     await getProductOrderingData();
-    7: 
+    7:
 ```
 ```text
    10:       <ProductOrderingManager
@@ -866,7 +866,7 @@ Files with matches: 20
 ### app\admin\products\[id]\page.tsx
 ```text
    14:   const { id } = await params;
-   15: 
+   15:
    16:   const [product, categories, subcategories] = await Promise.all([
    17:     getAdminProduct(id),
    18:     getAdminCategories(),
@@ -885,10 +885,10 @@ Files with matches: 20
     2: import StorefrontNavCardForm from "@/components/storefront/StorefrontNavCardForm";
     3: import { getAdminCategories, getAdminSubcategories } from "@/lib/admin/categories/queries";
     4: import { getAdminProducts } from "@/lib/admin/products/queries";
-    5: 
+    5:
 ```
 ```text
-   31: 
+   31:
    32:       <StorefrontNavCardForm
    33:         categories={categories}
    34:         subcategories={subcategories}
@@ -898,7 +898,7 @@ Files with matches: 20
 ### components\categories\CategoryEditForm.tsx
 ```text
    66:   }, [imageFile, imageUrl]);
-   67: 
+   67:
    68:   // CATEGORY_SUBCATEGORY_CHECK
    69:   useEffect(() => {
    70:     let cancelled = false;
@@ -908,10 +908,10 @@ Files with matches: 20
    75:         .select("id")
    76:         .eq("category_id", category.id)
    77:         .limit(1);
-   78: 
+   78:
 ```
 ```text
-   80: 
+   80:
    81:       if (error) {
    82:         console.error("Category subcategory check error:", error);
    83:         setHasSubcategories(null);
@@ -935,9 +935,9 @@ Files with matches: 20
 ```
 ```text
   134:             : optimizedImageFile.name.split(".").pop()?.toLowerCase() || "webp";
-  135: 
+  135:
   136:         const path = `categories/${createdCategoryId}/${Date.now()}.${extension}`;
-  137: 
+  137:
   138:         const { error: uploadError } = await supabase.storage
 ```
 ```text
@@ -958,21 +958,21 @@ Files with matches: 20
 ### components\categories\subcategories\SubcategoryEditForm.tsx
 ```text
     5: import { createClient } from "@/lib/supabase/client";
-    6: 
+    6:
     7: type Subcategory = {
     8:   id: string;
     9:   category_id: string;
 ```
 ```text
-   16: 
+   16:
    17: type Props = {
    18:   subcategory: Subcategory;
    19: };
-   20: 
+   20:
 ```
 ```text
    25:   const supabase = createClient();
-   26: 
+   26:
    27:   const [name, setName] = useState(subcategory.name);
    28:   const [slug, setSlug] = useState(subcategory.slug);
    29:   const [description, setDescription] = useState(
@@ -982,26 +982,26 @@ Files with matches: 20
    32:   const [displayOrder, setDisplayOrder] = useState(
    33:     String(subcategory.display_order)
    34:   );
-   35: 
+   35:
 ```
 
 ### components\categories\subcategories\SubcategoryForm.tsx
 ```text
     9: };
-   10: 
+   10:
    11: export default function SubcategoryForm({
    12:   categoryId,
    13: }: Props) {
 ```
 ```text
-   50: 
+   50:
    51:     if (!cleanName) {
    52:       setError("Subcategory name is required.");
    53:       return;
    54:     }
 ```
 ```text
-   55: 
+   55:
    56:     if (!cleanSlug) {
    57:       setError("Subcategory slug is required.");
    58:       return;
@@ -1027,7 +1027,7 @@ Files with matches: 20
    96:     try {
    97:       const optimizedFile = await prepareImageForUpload(file, "banner");
    98:       const path = `categories/banners/${category.slug}/${Date.now()}.${getExtension(optimizedFile)}`;
-   99: 
+   99:
   100:       const { error: uploadError } = await supabase.storage
 ```
 ```text
@@ -1047,10 +1047,10 @@ Files with matches: 20
 
 ### components\extra-charges\ExtraChargesManager.tsx
 ```text
-    7: 
+    7:
     8: type Category = { id: string; name: string };
     9: type Subcategory = { id: string; name: string; category_id: string };
-   10: 
+   10:
    11: type ExtraChargeRule = {
 ```
 ```text
@@ -1085,7 +1085,7 @@ Files with matches: 20
   113:                               Order:{" "}
   114:                               {subcategory.display_order}
   115:                             </span>
-  116: 
+  116:
 ```
 
 ### app\admin\storefront\page.tsx
@@ -1094,17 +1094,17 @@ Files with matches: 20
     2: import StorefrontNavCardActions from "@/components/storefront/StorefrontNavCardActions";
     3: import StorefrontNavCardReorder from "@/components/storefront/StorefrontNavCardReorder";
     4: import { getAdminStorefrontNavCards } from "@/lib/admin/storefront/queries";
-    5: 
+    5:
 ```
 ```text
-   30: 
+   30:
    31:       <section className="overflow-hidden rounded-xl border border-gray-200 bg-white">
    32:         <StorefrontNavCardReorder cards={cards} />
    33:       </section>
-   34: 
+   34:
 ```
 ```text
-   62: 
+   62:
    63:                   <div className="mt-1 text-xs text-gray-500">
    64:                     Position {card.display_order + 1}
    65:                     {" Â· "}
@@ -1125,7 +1125,7 @@ Files with matches: 20
    27:     .from("wedding_return_gift_enquiries")
    28:     .select("id, bride_name, groom_name, contact_number, guest_range, gift_choice, status, admin_notes, created_at")
    29:     .order("created_at", { ascending: false });
-   30: 
+   30:
    31:   if (error) {
 ```
 
@@ -1171,7 +1171,7 @@ Files with matches: 20
    53:     const cleanSlug = slug.trim().toLowerCase();
    54:     const cleanDescription = description.trim();
    55:     const order = Number(displayOrder);
-   56: 
+   56:
    57:     // -----------------------------
 ```
 ```text
@@ -1188,13 +1188,13 @@ Files with matches: 20
    19:   const [description, setDescription] = useState("");
    20:   const [displayOrder, setDisplayOrder] = useState("0");
    21:   const [isActive, setIsActive] = useState(true);
-   22: 
+   22:
 ```
 ```text
    47:     const cleanName = name.trim();
    48:     const cleanSlug = slug.trim().toLowerCase();
    49:     const order = Number(displayOrder);
-   50: 
+   50:
    51:     if (!cleanName) {
 ```
 ```text
@@ -1240,7 +1240,7 @@ Files with matches: 20
     8:     .from("homepage_banners")
     9:     .select("id, slot, image_url, alt_text, destination_url, is_active")
    10:     .order("slot", { ascending: true });
-   11: 
+   11:
    12:   const bannerMap = new Map(
 ```
 
@@ -1254,20 +1254,20 @@ Files with matches: 20
 ```
 ```text
    85:     }));
-   86: 
+   86:
    87:   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
    88:   const [saving, setSaving] = useState(false);
    89:   const [message, setMessage] = useState("");
 ```
 ```text
   182:   }
-  183: 
+  183:
   184:   function handleDrop(
   185:     event: React.DragEvent<HTMLDivElement>,
   186:     targetIndex: number,
 ```
 ```text
-  189: 
+  189:
   190:     if (
   191:       draggedIndex === null ||
   192:       draggedIndex === targetIndex
@@ -1287,7 +1287,7 @@ Files with matches: 20
    57:             description: JSON.stringify(payload),
    58:             display_order: 996,
    59:           });
-   60: 
+   60:
 ```
 
 ### components\product-card-modification\ProductCardModificationManager.tsx
@@ -1305,7 +1305,7 @@ Files with matches: 20
     8:   alt_text: string | null;
     9:   display_order: number;
    10: };
-   11: 
+   11:
 ```
 ```text
    18:   subcategory_id: string | null;
@@ -1326,7 +1326,7 @@ Files with matches: 20
   104:   const [subcategoryFilter, setSubcategoryFilter] = useState<string>("");
   105:   const [draggedId, setDraggedId] = useState<string | null>(null);
   106:   const [savingOrder, setSavingOrder] = useState<boolean>(false);
-  107: 
+  107:
 ```
 
 ### components\products\ProductEditForm.tsx
@@ -1335,7 +1335,7 @@ Files with matches: 20
    23:   is_active: boolean;
    24:   display_order: number;
    25: };
-   26: 
+   26:
 ```
 
 ### components\products\ProductForm.tsx
@@ -1344,14 +1344,14 @@ Files with matches: 20
    22:   is_active: boolean;
    23:   display_order: number;
    24: };
-   25: 
+   25:
 ```
 ```text
    27:   image_url: string;
    28:   alt_text: string | null;
    29:   display_order: number | null;
    30: };
-   31: 
+   31:
 ```
 ```text
   144:           .sort(
@@ -1365,7 +1365,7 @@ Files with matches: 20
   372:             alt_text: name.trim(),
   373:             display_order: index,
   374:           });
-  375: 
+  375:
 ```
 
 ### components\products\ProductImageManager.tsx
@@ -1404,7 +1404,7 @@ Files with matches: 20
    15:   is_active: boolean;
    16:   display_order: number;
    17: };
-   18: 
+   18:
 ```
 ```text
    27:   const [title, setTitle] = useState(card.title);
@@ -1415,9 +1415,9 @@ Files with matches: 20
 ```
 ```text
    57:     }
-   58: 
+   58:
    59:     const order = Number(displayOrder);
-   60: 
+   60:
    61:     if (!Number.isInteger(order) || order < 0) {
 ```
 ```text
@@ -1438,9 +1438,9 @@ Files with matches: 20
 ```
 ```text
   170:     }
-  171: 
+  171:
   172:     const order = Number(displayOrder);
-  173: 
+  173:
   174:     if (!Number.isInteger(order) || order < 0) {
 ```
 ```text
@@ -1464,25 +1464,25 @@ Files with matches: 20
    12:   is_active: boolean;
    13:   display_order: number;
    14: };
-   15: 
+   15:
 ```
 ```text
    18: };
-   19: 
+   19:
    20: export default function StorefrontNavCardReorder({ cards }: Props) {
    21:   const [orderedCards, setOrderedCards] = useState(() =>
    22:     [...cards].sort((a, b) => {
 ```
 ```text
    29:   );
-   30: 
+   30:
    31:   const [draggedId, setDraggedId] = useState<string | null>(null);
    32:   const [saving, setSaving] = useState(false);
    33:   const [message, setMessage] = useState("");
 ```
 ```text
    34:   const [error, setError] = useState("");
-   35: 
+   35:
    36:   function handleDragStart(id: string) {
    37:     setDraggedId(id);
    38:     setMessage("");
@@ -1493,7 +1493,7 @@ Files with matches: 20
    32:       )
    33:     `)
    34:     .order("created_at", { ascending: false });
-   35: 
+   35:
    36:   if (error) {
 ```
 
@@ -1504,7 +1504,7 @@ Files with matches: 20
 ### app\globals.css
 ```text
    13: }
-   14: 
+   14:
    15: @media (prefers-color-scheme: dark) {
    16:   :root {
    17:     --background: #0a0a0a;
@@ -1513,7 +1513,7 @@ Files with matches: 20
 ### app\page.tsx
 ```text
     1: import Image from "next/image";
-    2: 
+    2:
     3: export default function Home() {
 ```
 ```text
@@ -1546,7 +1546,7 @@ Files with matches: 20
   161:               <p className="text-gray-500">
   162:                 Reference Image
   163:               </p>
-  164: 
+  164:
 ```
 ```text
   176:                   />
@@ -1568,7 +1568,7 @@ Files with matches: 20
    97:       {request.reference_image_url && (
    98:         <section className="rounded-lg border bg-white p-6">
    99:           <h2 className="font-semibold">Reference Image</h2>
-  100: 
+  100:
   101:           <div className="mt-5 overflow-hidden rounded-lg border bg-gray-50">
 ```
 
@@ -1588,10 +1588,10 @@ Files with matches: 20
     3: import { getAdminMedia } from "@/lib/admin/media/queries";
 ```
 ```text
-    4: 
+    4:
     5: export default async function MediaPage() {
     6:   const media = await getAdminMedia();
-    7: 
+    7:
     8:   return (
 ```
 ```text
@@ -1599,13 +1599,13 @@ Files with matches: 20
    17:         >
    18:           Media
    19:         </h1>
-   20: 
+   20:
 ```
 ```text
    25:       </div>
-   26: 
+   26:
    27:       <MediaUploader />
-   28: 
+   28:
    29:       <section>
 ```
 
@@ -1629,7 +1629,7 @@ Files with matches: 20
 
 ### app\admin\storefront\page.tsx
 ```text
-   40: 
+   40:
    41:           <p className="mt-1 text-xs text-gray-500">
    42:             Edit card content, images, target URLs, and
    43:             activation status.
@@ -1639,27 +1639,27 @@ Files with matches: 20
 ### components\categories\CategoryEditForm.tsx
 ```text
     1: "use client";
-    2: 
+    2:
     3: import { prepareImageForUpload } from "@/lib/utils/prepare-image-for-upload";
-    4: 
+    4:
     5: import { FormEvent, useEffect, useState } from "react";
 ```
 ```text
-   23: 
+   23:
    24: const ALLOWED_IMAGE_TYPES = [
    25:   "image/jpeg",
    26:   "image/png",
    27:   "image/webp",
 ```
 ```text
-  101: 
+  101:
   102:     if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
   103:       setError("Please select a JPG, PNG, WebP, or GIF image.");
   104:       return;
   105:     }
 ```
 ```text
-  106: 
+  106:
   107:     if (file.size > MAX_IMAGE_SIZE) {
   108:       setError("Source image must be 25 MB or less; optimized upload limit is 5 MB.");
   109:       return;
@@ -1669,27 +1669,27 @@ Files with matches: 20
 ### components\categories\CategoryForm.tsx
 ```text
     1: "use client";
-    2: 
+    2:
     3: import { prepareImageForUpload } from "@/lib/utils/prepare-image-for-upload";
-    4: 
+    4:
     5: import { FormEvent, useState } from "react";
 ```
 ```text
-   10: 
+   10:
    11: const ALLOWED_IMAGE_TYPES = [
    12:   "image/jpeg",
    13:   "image/png",
    14:   "image/webp",
 ```
 ```text
-   51: 
+   51:
    52:     if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
    53:       setError("Please select a JPG, PNG, WebP, or GIF image.");
    54:       return;
    55:     }
 ```
 ```text
-   56: 
+   56:
    57:     if (file.size > MAX_IMAGE_SIZE) {
    58:       setError("Source image must be 25 MB or less; optimized upload limit is 5 MB.");
    59:       return;
@@ -1699,13 +1699,13 @@ Files with matches: 20
 ### components\collection-banners\CategoryBannerEditor.tsx
 ```text
     1: "use client";
-    2: 
+    2:
     3: import { prepareImageForUpload } from "@/lib/utils/prepare-image-for-upload";
-    4: 
+    4:
     5: import { ChangeEvent, useState } from "react";
 ```
 ```text
-   28: 
+   28:
    29: const ALLOWED_IMAGE_TYPES = [
    30:   "image/jpeg",
    31:   "image/png",
@@ -1713,13 +1713,13 @@ Files with matches: 20
 ```
 ```text
    33: ];
-   34: 
+   34:
    35: function getStoragePath(fileUrl: string) {
    36:   const marker = "/storage/v1/object/public/storefront-media/";
    37:   const index = fileUrl.indexOf(marker);
 ```
 ```text
-   45: 
+   45:
    46: function getExtension(file: File) {
    47:   if (file.type === "image/jpeg") return "jpg";
    48:   if (file.type === "image/png") return "png";
@@ -1729,28 +1729,28 @@ Files with matches: 20
 ### components\collection-banners\CollectionBannerEditor.tsx
 ```text
     1: "use client";
-    2: 
+    2:
     3: import { prepareImageForUpload } from "@/lib/utils/prepare-image-for-upload";
-    4: 
+    4:
     5: import { useState } from "react";
 ```
 ```text
    19: };
-   20: 
+   20:
    21: function getStoragePath(fileUrl: string) {
    22:   const marker = "/storage/v1/object/public/storefront-media/";
    23:   const index = fileUrl.indexOf(marker);
 ```
 ```text
    40:   const [isActive, setIsActive] = useState(banner?.is_active ?? true);
-   41: 
+   41:
    42:   const [uploading, setUploading] = useState(false);
    43:   const [saving, setSaving] = useState(false);
    44:   const [removing, setRemoving] = useState(false);
 ```
 ```text
    45:   const [message, setMessage] = useState("");
-   46: 
+   46:
    47:   async function handleUpload(
    48:     event: React.ChangeEvent<HTMLInputElement>
    49:   ) {
@@ -1759,9 +1759,9 @@ Files with matches: 20
 ### components\homepage\HomepageSectionEditor.tsx
 ```text
     1: "use client";
-    2: 
+    2:
     3: import { prepareImageForUpload } from "@/lib/utils/prepare-image-for-upload";
-    4: 
+    4:
     5: import { useState } from "react";
 ```
 ```text
@@ -1769,17 +1769,17 @@ Files with matches: 20
    35:   const [saving, setSaving] = useState(false);
    36:   const [uploading, setUploading] = useState(false);
    37:   const [message, setMessage] = useState("");
-   38: 
+   38:
 ```
 ```text
-   45: 
+   45:
    46:     const allowedTypes = [
    47:       "image/jpeg",
    48:       "image/png",
    49:       "image/webp",
 ```
 ```text
-   52: 
+   52:
    53:     if (!allowedTypes.includes(file.type)) {
    54:       setMessage("Please upload JPG, PNG, WebP or GIF.");
    55:       return;
@@ -1789,28 +1789,28 @@ Files with matches: 20
 ### components\homepage-banners\HomepageBannerEditor.tsx
 ```text
     1: "use client";
-    2: 
+    2:
     3: import { prepareImageForUpload } from "@/lib/utils/prepare-image-for-upload";
-    4: 
+    4:
     5: import { useState } from "react";
 ```
 ```text
    20: };
-   21: 
+   21:
    22: function getStoragePath(fileUrl: string) {
    23:   const marker = "/storage/v1/object/public/storefront-media/";
    24:   const index = fileUrl.indexOf(marker);
 ```
 ```text
    52:   );
-   53: 
+   53:
    54:   const [uploading, setUploading] = useState(false);
    55:   const [saving, setSaving] = useState(false);
    56:   const [removing, setRemoving] = useState(false);
 ```
 ```text
    57:   const [message, setMessage] = useState("");
-   58: 
+   58:
    59:   async function handleUpload(
    60:     event: React.ChangeEvent<HTMLInputElement>
    61:   ) {
@@ -1828,10 +1828,10 @@ Files with matches: 20
 ### components\media\MediaActions.tsx
 ```text
    10: };
-   11: 
+   11:
    12: function getStoragePath(fileUrl: string) {
    13:   const marker = "/storage/v1/object/public/storefront-media/";
-   14: 
+   14:
 ```
 ```text
    51:         error instanceof Error
@@ -1848,10 +1848,10 @@ Files with matches: 20
    65:     ) {
 ```
 ```text
-   70: 
+   70:
    71:     try {
    72:       const storagePath = getStoragePath(fileUrl);
-   73: 
+   73:
    74:       if (storagePath) {
 ```
 
@@ -1859,11 +1859,11 @@ Files with matches: 20
 ```text
     1: import MediaActions from "@/components/media/MediaActions";
     2: import type { StorefrontMedia } from "@/lib/admin/media/queries";
-    3: 
+    3:
 ```
 ```text
    16: }
-   17: 
+   17:
    18: export default function MediaCard({ media }: Props) {
    19:   return (
    20:     <article
@@ -1886,13 +1886,13 @@ Files with matches: 20
 ### components\media\MediaUploader.tsx
 ```text
     1: "use client";
-    2: 
+    2:
     3: import { prepareImageForUpload } from "@/lib/utils/prepare-image-for-upload";
-    4: 
+    4:
     5: import { useRef, useState } from "react";
 ```
 ```text
-   11: 
+   11:
    12: const IMAGE_TYPES = [
    13:   "image/jpeg",
    14:   "image/png",
@@ -1900,7 +1900,7 @@ Files with matches: 20
 ```
 ```text
    23: ];
-   24: 
+   24:
    25: export default function MediaUploader() {
    26:   const router = useRouter();
    27:   const fileRef = useRef<HTMLInputElement>(null);
@@ -1910,7 +1910,7 @@ Files with matches: 20
    32:   const [file, setFile] = useState<File | null>(null);
    33:   const [isUploading, setIsUploading] = useState(false);
    34:   const [message, setMessage] = useState("");
-   35: 
+   35:
 ```
 
 Files with matches: 20
@@ -1925,21 +1925,21 @@ Files with matches: 20
 ```
 ```text
    10: );
-   11: 
+   11:
    12: create index if not exists homepage_banners_active_slot_idx
    13:   on public.homepage_banners (is_active, slot);
-   14: 
+   14:
 ```
 ```text
    18: on public.homepage_banners;
-   19: 
+   19:
    20: create policy "Public can view active homepage banners"
    21: on public.homepage_banners
    22: for select
 ```
 ```text
    27: on public.homepage_banners;
-   28: 
+   28:
    29: create policy "Admins can view homepage banners"
    30: on public.homepage_banners
    31: for select
@@ -1960,13 +1960,13 @@ Files with matches: 2
     1: import Link from "next/link";
     2: import { getAdminBulkOrderEnquiry } from "@/lib/admin/bulk-orders/queries";
     3: import BulkOrderStatusForm from "@/components/bulk-orders/BulkOrderStatusForm";
-    4: 
+    4:
 ```
 ```text
     9: }) {
    10:   const { id } = await params;
    11:   const enquiry = await getAdminBulkOrderEnquiry(id);
-   12: 
+   12:
    13:   return (
 ```
 ```text
@@ -1981,18 +1981,18 @@ Files with matches: 2
 ```text
     1: import Link from "next/link";
     2: import { getAdminBulkOrderEnquiries } from "@/lib/admin/bulk-orders/queries";
-    3: 
+    3:
     4: const statusLabels: Record<string, string> = {
 ```
 ```text
    10: };
-   11: 
+   11:
    12: export default async function AdminBulkOrdersPage() {
    13:   const enquiries = await getAdminBulkOrderEnquiries();
-   14: 
+   14:
 ```
 ```text
-   43: 
+   43:
    44:         <Link
    45:           href="/admin"
    46:           className="rounded-md border px-4 py-2 text-sm font-medium"
@@ -2009,9 +2009,9 @@ Files with matches: 2
 ```
 ```text
    13:   const { id } = await params;
-   14: 
+   14:
    15:   const category = await getAdminCategory(id);
-   16: 
+   16:
    17:   if (!category) {
 ```
 ```text
@@ -2031,7 +2031,7 @@ Files with matches: 2
     6: } from "@/lib/admin/categories/queries";
 ```
 ```text
-   18: 
+   18:
    19:   const [category, subcategory] = await Promise.all([
    20:     getAdminCategory(id),
    21:     getAdminSubcategory(subcategoryId),
@@ -2055,9 +2055,9 @@ Files with matches: 2
 ```
 ```text
    13:   const { id } = await params;
-   14: 
+   14:
    15:   const category = await getAdminCategory(id);
-   16: 
+   16:
    17:   if (!category) {
 ```
 ```text
@@ -2093,7 +2093,7 @@ Files with matches: 2
    11:   ]);
 ```
 ```text
-   25: 
+   25:
    26:         <Link
    27:           href="/admin/categories/new"
    28:           className="rounded-md bg-black px-4 py-2 text-sm font-medium text-white"
@@ -2105,7 +2105,7 @@ Files with matches: 2
     7:   getInventoryHistory,
     8:   getInventoryProduct,
     9: } from "@/lib/admin/inventory/queries";
-   10: 
+   10:
    11: export default async function InventoryDetailPage({
 ```
 
@@ -2113,11 +2113,11 @@ Files with matches: 2
 ```text
     1: import Link from "next/link";
     2: import { getAdminInventory } from "@/lib/admin/inventory/queries";
-    3: 
+    3:
     4: export default async function InventoryPage() {
 ```
 ```text
-   29: 
+   29:
    30:         <Link
    31:           href="/admin"
    32:           className="rounded-md border px-4 py-2 text-sm font-medium"
@@ -2136,7 +2136,7 @@ Files with matches: 2
     1: import MediaUploader from "@/components/media/MediaUploader";
     2: import MediaCard from "@/components/media/MediaCard";
     3: import { getAdminMedia } from "@/lib/admin/media/queries";
-    4: 
+    4:
     5: export default async function MediaPage() {
 ```
 
@@ -2145,18 +2145,18 @@ Files with matches: 2
     1: import Link from "next/link";
     2: import { notFound } from "next/navigation";
     3: import { getAdminOrder } from "@/lib/admin/orders/queries";
-    4: 
+    4:
     5: export default async function AdminOrderDetailPage({
 ```
 ```text
    10:   const { id } = await params;
-   11: 
+   11:
    12:   const order = await getAdminOrder(id);
-   13: 
+   13:
    14:   if (!order) {
 ```
 ```text
-   42: 
+   42:
    43:         <Link
    44:           href="/admin/orders"
    45:           className="rounded-md border px-4 py-2 text-sm font-medium"
@@ -2167,11 +2167,11 @@ Files with matches: 2
 ```text
     1: import Link from "next/link";
     2: import { getAdminOrders } from "@/lib/admin/orders/queries";
-    3: 
+    3:
     4: export default async function AdminOrdersPage() {
 ```
 ```text
-   32: 
+   32:
    33:         <Link
    34:           href="/admin"
    35:           className="rounded-md border px-4 py-2 text-sm font-medium"
@@ -2194,7 +2194,7 @@ Files with matches: 2
     6: } from "@/lib/admin/categories/queries";
 ```
 ```text
-   15: 
+   15:
    16:   const [product, categories, subcategories] = await Promise.all([
    17:     getAdminProduct(id),
    18:     getAdminCategories(),
@@ -2240,7 +2240,7 @@ Files with matches: 2
     5:   getAdminSubcategories,
 ```
 ```text
-   15: 
+   15:
    16:   const [product, categories, subcategories] = await Promise.all([
    17:     getAdminProduct(id),
    18:     getAdminCategories(),
