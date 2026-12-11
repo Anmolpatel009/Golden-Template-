@@ -1,0 +1,7 @@
+1. Create a Git checkpoint before applying this patch.
+2. Run npm.cmd install @supabase/ssr@^0.12.7 @supabase/supabase-js@^2.111.0
+3. Extract this archive into the admin-panel project root.
+4. Copy .env.example to .env.local and set the project URL + publishable key locally.
+5. Run lint, TypeScript check, and production build.
+6. Verify /login sign-in for an is_admin() user and redirect for a non-admin user.
+7. Share command outputs before beginning product catalogue data-access work.
