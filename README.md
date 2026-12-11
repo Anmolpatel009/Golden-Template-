@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Global Admin Panel — Supabase foundation patch
 
-## Getting Started
+This patch adds a minimal Supabase SSR and administrator-authentication foundation to the clean Next.js 16.3.1 scaffold. It only adds new files; it does not overwrite the existing root page, root layout, global stylesheet, or configuration.
 
-First, run the development server:
+## 0. Create a baseline checkpoint
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+The audit found no `.git` directory. Before applying changes, create a local Git checkpoint from the project root:
+
+```powershell
+git init
+git add -A
+git status --short
+git commit -m "chore: baseline clean Next.js scaffold"
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+If Git requests an identity, configure your own local `user.name` and `user.email` first. These are local Git settings; do not copy placeholder identity values.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 1. Install the matching Supabase packages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+From the `admin-panel` project root, run:
 
-## Learn More
+```powershell
+npm.cmd install @supabase/ssr@^0.12.7 @supabase/supabase-js@^2.111.0
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 2. Copy the patch files
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Extract the ZIP into the `admin-panel` root, preserving folder structure. Merge folders when Windows asks. The patch adds:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `.env.example`
+- `proxy.ts`
+- `lib/supabase/env.ts`
+- `lib/supabase/client.ts`
+- `lib/supabase/server.ts`
+- `lib/supabase/proxy.ts`
+- `lib/admin/auth.ts`
+- `components/admin/sign-out-button.tsx`
+- `app/login/page.tsx`
+- `app/admin/layout.tsx`
+- `app/admin/page.tsx`
 
-## Deploy on Vercel
+## 3. Configure local environment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Copy `.env.example` to `.env.local` and set:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```dotenv
+NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
+```
+
+Use values from the same Supabase project whose schema and `is_admin()` function were audited. Do not use a service-role or secret key in a `NEXT_PUBLIC_` variable. Never commit `.env.local`.
+
+## 4. Run checks
+
+```powershell
+npm.cmd run lint
+npx.cmd tsc --noEmit
+npm.cmd run build
+```
+
+Then start the app:
+
+```powershell
+npm.cmd run dev
+```
+
+Open `http://localhost:3000/login`, sign in with an existing Supabase Auth account whose `is_admin()` RPC returns true, and confirm `/admin` loads. Test a non-admin account too; it must be redirected to `/login`.
+
+## Security notes
+
+- `proxy.ts` refreshes the Supabase session only; it is not the authorization boundary.
+- `requireAdmin()` checks the verified Supabase user and calls the database `is_admin()` RPC from the server.
+- Any future Server Action, Route Handler, or data mutation must also enforce administrator authorization server-side. Do not rely on Proxy alone.
+- The browser receives only the Supabase publishable key. Never put a service-role key in client code or any `NEXT_PUBLIC_` variable.

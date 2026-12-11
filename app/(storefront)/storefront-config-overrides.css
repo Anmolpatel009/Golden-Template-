@@ -1,0 +1,116 @@
+/* Golden Template configurable palette bindings. Loaded after storefront.css. */
+.gt-storefront {
+  background: var(--gt-bg);
+  color: var(--gt-ink);
+}
+.gt-storefront .gt-announcement { background: var(--gt-clay); color: var(--gt-paper); }
+.gt-storefront .gt-announcement span { color: var(--gt-gold); }
+.gt-storefront .gt-header { background: color-mix(in srgb, var(--gt-bg) 96%, white); border-bottom-color: var(--gt-line); }
+.gt-storefront .gt-brand-mark { border-color: var(--gt-clay); background: var(--gt-paper); color: var(--gt-olive); }
+.gt-storefront .gt-brand strong { color: var(--gt-olive); }
+.gt-storefront .gt-brand small { color: var(--gt-clay); }
+.gt-storefront .gt-nav a, .gt-storefront .gt-header-actions, .gt-storefront .gt-menu-toggle { color: var(--gt-ink); }
+.gt-storefront .gt-nav a:after { background: var(--gt-clay); }
+.gt-storefront .gt-bag-link b { background: var(--gt-clay); color: var(--gt-paper); }
+.gt-storefront .gt-hero { background: var(--gt-soft); }
+.gt-storefront .gt-eyebrow { color: var(--gt-clay); }
+.gt-storefront .gt-hero h1,
+.gt-storefront .gt-editorial-copy h2,
+.gt-storefront .gt-story-section h2,
+.gt-storefront .gt-section-heading h1,
+.gt-storefront .gt-section-heading h2,
+.gt-storefront .gt-page-heading h1,
+.gt-storefront .gt-product-detail-copy h1,
+.gt-storefront .gt-empty-state h1,
+.gt-storefront .gt-empty-state h2,
+.gt-storefront .gt-empty-state h3,
+.gt-storefront .gt-order-summary h2,
+.gt-storefront .gt-product-description h2,
+.gt-storefront .gt-checkout-form h1 { color: var(--gt-olive); }
+.gt-storefront .gt-hero h1 em,
+.gt-storefront .gt-editorial-copy h2 em,
+.gt-storefront .gt-story-section h2 em { color: var(--gt-clay); }
+.gt-storefront .gt-hero-copy > p,
+.gt-storefront .gt-editorial-copy p,
+.gt-storefront .gt-story-section p,
+.gt-storefront .gt-section-heading p,
+.gt-storefront .gt-page-heading p,
+.gt-storefront .gt-hero-note,
+.gt-storefront .gt-hero-caption,
+.gt-storefront .gt-product-short-desc,
+.gt-storefront .gt-product-meta > p,
+.gt-storefront .gt-empty-state p,
+.gt-storefront .gt-checkout-intro,
+.gt-storefront .gt-purchase-perks { color: var(--gt-muted); }
+.gt-storefront .gt-hero-note span { color: var(--gt-gold); }
+.gt-storefront .gt-button-primary { background: var(--gt-olive); color: var(--gt-paper); }
+.gt-storefront .gt-button-primary:hover:not(:disabled) { background: var(--gt-clay); }
+.gt-storefront .gt-button-outline { border-color: var(--gt-clay); color: var(--gt-ink); }
+.gt-storefront .gt-text-link,
+.gt-storefront .gt-section-topline > a,
+.gt-storefront .gt-category-item strong,
+.gt-storefront .gt-breadcrumb a,
+.gt-storefront .gt-action-message,
+.gt-storefront .gt-continue-link { color: var(--gt-olive); }
+.gt-storefront .gt-text-link { border-bottom-color: var(--gt-line); }
+.gt-storefront .gt-hero-image { background: var(--gt-pale); box-shadow: 18px 18px 0 var(--gt-line); }
+.gt-storefront .gt-hero-stamp { background: var(--gt-paper); border-color: var(--gt-line); color: var(--gt-clay); }
+.gt-storefront .gt-category-section { background: var(--gt-bg); }
+.gt-storefront .gt-category-image { background: var(--gt-soft); border-color: var(--gt-line); color: var(--gt-clay); }
+.gt-storefront .gt-editorial-band { background: var(--gt-pale); }
+.gt-storefront .gt-product-card { background: var(--gt-paper); border-color: var(--gt-line); }
+.gt-storefront .gt-product-image { background: var(--gt-pale); }
+.gt-storefront .gt-product-label { background: var(--gt-clay); color: var(--gt-paper); }
+.gt-storefront .gt-product-category { color: var(--gt-clay); }
+.gt-storefront .gt-product-name { color: var(--gt-teal); }
+.gt-storefront .gt-product-price,
+.gt-storefront .gt-pdp-price,
+.gt-storefront .gt-cart-info strong { color: var(--gt-ink); }
+.gt-storefront .gt-quick-add { border-color: var(--gt-olive); background: var(--gt-olive); color: var(--gt-paper); }
+.gt-storefront .gt-quick-add:hover:not(:disabled) { border-color: var(--gt-clay); background: var(--gt-clay); }
+.gt-storefront .gt-story-section { background: var(--gt-soft); }
+.gt-storefront .gt-story-mark { border-color: var(--gt-line); color: var(--gt-clay); }
+.gt-storefront .gt-footer { background: var(--gt-olive); color: var(--gt-paper); }
+.gt-storefront .gt-footer-brand { color: var(--gt-paper); }
+.gt-storefront .gt-footer-brand span,
+.gt-storefront .gt-footer-links b { color: var(--gt-gold); }
+.gt-storefront .gt-footer-top p,
+.gt-storefront .gt-footer-links a,
+.gt-storefront .gt-footer-bottom { color: color-mix(in srgb, var(--gt-paper) 82%, var(--gt-olive)); }
+.gt-storefront .gt-footer-bottom { border-top-color: color-mix(in srgb, var(--gt-paper) 25%, transparent); }
+.gt-storefront .gt-shop-controls input,
+.gt-storefront .gt-shop-controls select,
+.gt-storefront .gt-checkout-form input { border-color: var(--gt-line); background: var(--gt-paper); color: var(--gt-ink); }
+.gt-storefront .gt-shop-controls input:focus,
+.gt-storefront .gt-shop-controls select:focus,
+.gt-storefront .gt-checkout-form input:focus { border-color: var(--gt-clay); }
+.gt-storefront .gt-empty-state,
+.gt-storefront .gt-order-summary { background: var(--gt-pale); border-color: var(--gt-line); }
+.gt-storefront .gt-product-gallery-image,
+.gt-storefront .gt-cart-image { background: var(--gt-soft); }
+.gt-storefront .gt-purchase-panel,
+.gt-storefront .gt-cart-lines,
+.gt-storefront .gt-cart-line { border-color: var(--gt-line); }
+.gt-storefront .gt-quantity-control,
+.gt-storefront .gt-cart-quantity { border-color: var(--gt-line); }
+.gt-storefront .gt-quantity-control button,
+.gt-storefront .gt-cart-quantity button { background: var(--gt-soft); color: var(--gt-ink); }
+.gt-storefront .gt-product-description p,
+.gt-storefront .gt-cart-info small,
+.gt-storefront .gt-tax-note,
+.gt-storefront .gt-sku { color: var(--gt-muted); }
+.gt-storefront .gt-integration-note { color: var(--gt-clay); }
+.gt-storefront .gt-order-summary > div:not(.gt-checkout-line),
+.gt-storefront .gt-checkout-line { border-bottom-color: var(--gt-line); }
+.gt-storefront .gt-product-gallery-empty,
+.gt-storefront .gt-image-empty { background: linear-gradient(145deg, var(--gt-soft), var(--gt-pale)); color: var(--gt-muted); }
+.gt-storefront .gt-brand-image { display: block; width: auto; max-width: 132px; height: 42px; object-fit: contain; }
+.gt-storefront .gt-hero-image > .gt-image-empty,
+.gt-storefront .gt-editorial-photo > .gt-image-empty { min-height: 100%; padding: 24px; display: grid; align-content: center; justify-items: center; gap: 8px; text-align: center; }
+.gt-storefront .gt-hero-image > .gt-image-empty span,
+.gt-storefront .gt-editorial-photo > .gt-image-empty span { font: 600 10px Montserrat, Arial, sans-serif; letter-spacing: 1.5px; }
+.gt-storefront .gt-hero-image > .gt-image-empty small,
+.gt-storefront .gt-editorial-photo > .gt-image-empty small { font: 11px Lato, Arial, sans-serif; color: var(--gt-muted); }
+@media (max-width: 680px) {
+  .gt-storefront .gt-nav { background: var(--gt-paper); border-top-color: var(--gt-line); }
+}
