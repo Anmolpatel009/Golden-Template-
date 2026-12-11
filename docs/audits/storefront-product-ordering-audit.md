@@ -117,7 +117,7 @@ Source excerpts matching product queries, category filters and ordering:
   106:     .order("created_at", {
   107:       ascending: false,
   108:     });
-  109: 
+  109:
   110:   // =====================================================
   111:   // ERROR
 ```
@@ -139,7 +139,7 @@ Source excerpts matching product queries, category filters and ordering:
 ### app\api\checkout\prepare\route.ts
 ```text
    86:     // --------------------------------------------------
-   87: 
+   87:
    88:     const { data: products, error: productsError } =
    89:       await supabase
    90:         .from("products")
@@ -147,26 +147,26 @@ Source excerpts matching product queries, category filters and ordering:
    92:           "id, name, slug, sku, price, is_active, minimum_order_quantity"
    93:         )
    94:         .in("id", productIds);
-   95: 
+   95:
 ```
 
 ### app\bulk-order\page.tsx
 ```text
    23: export default async function BulkOrderPage() {
    24:   const supabase = await createClient();
-   25: 
+   25:
    26:   const [{ data: categories }, { data: formProducts }] = await Promise.all([
    27:     supabase.from("categories").select("id, name")
    28:       .eq("is_active", true).order("name", { ascending: true }),
    29:     supabase.from("products").select("id, name, slug, category_id")
    30:       .eq("is_active", true).order("name", { ascending: true }),
    31:   ]);
-   32: 
+   32:
 ```
 ```text
-   36: 
+   36:
    37:   let bulkProducts: SharedProductCardProduct[] = [];
-   38: 
+   38:
    39:   if (bulkCategory) {
    40:     const { data, error } = await supabase.from("products").select(`
    41:       id, name, slug, price,
@@ -178,7 +178,7 @@ Source excerpts matching product queries, category filters and ordering:
 
 ### app\checkout\success\page.tsx
 ```text
-  135: 
+  135:
   136:     // Presentation-only product suggestions are loaded even
   137:     // during direct design preview without an order ID.
   138:     const { data: products } = await supabase
@@ -233,7 +233,7 @@ Source excerpts matching product queries, category filters and ordering:
    37:       `)
    38:       .eq("is_active", true)
    39:       .order("display_order", { ascending: true, nullsFirst: false }).order("created_at", { ascending: false }),
-   40: 
+   40:
    41:     supabase
    42:       .from("categories")
    43:       .select("id, name, slug")
@@ -241,24 +241,24 @@ Source excerpts matching product queries, category filters and ordering:
 ```
 ```text
    45:       .order("name", { ascending: true }),
-   46: 
+   46:
    47:     supabase
    48:       .from("subcategories")
    49:       .select("id, name, slug, category_id")
    50:       .eq("is_active", true)
    51:       .order("name", { ascending: true }),
    52:   ]);
-   53: 
+   53:
    54:   if (productsError) {
 ```
 ```text
    73:   }
-   74: 
+   74:
    75:   const normalizedProducts = (products ?? []).map((product) => {
    76:     const images = [...(product.product_images ?? [])].sort(
    77:       (a, b) => a.display_order - b.display_order
    78:     );
-   79: 
+   79:
    80:     const inventory = Array.isArray(product.inventory)
    81:       ? product.inventory[0]
    82:       : product.inventory;
@@ -280,7 +280,7 @@ Source excerpts matching product queries, category filters and ordering:
 ```text
    16:   const { slug } = await params;
    17:   const supabase = await createClient();
-   18: 
+   18:
    19:   const { data: product, error } = await supabase
    20:     .from("products")
    21:     .select(`
@@ -302,7 +302,7 @@ Source excerpts matching product queries, category filters and ordering:
    51:     .maybeSingle();
 ```
 ```text
-   87: 
+   87:
    88:   const images = Array.isArray(product.product_images)
    89:     ? [...product.product_images].sort(
    90:         (a, b) =>
@@ -310,7 +310,7 @@ Source excerpts matching product queries, category filters and ordering:
    92:           (b.display_order ?? 0),
    93:       )
    94:     : [];
-   95: 
+   95:
    96:   const category = Array.isArray(product.categories)
 ```
 ```text
@@ -321,7 +321,7 @@ Source excerpts matching product queries, category filters and ordering:
   123:       display_order
   124:     )
   125:   `;
-  126: 
+  126:
   127:   let suggestedProducts: Array<{
   128:     id: string;
 ```
@@ -333,7 +333,7 @@ Source excerpts matching product queries, category filters and ordering:
   136:       display_order: number | null;
   137:     }> | null;
   138:   }> = [];
-  139: 
+  139:
   140:   if (product.subcategory_id) {
   141:     const { data: sameSubcategory } = await supabase
 ```
@@ -351,7 +351,7 @@ Source excerpts matching product queries, category filters and ordering:
 ```
 ```text
   160:   }
-  161: 
+  161:
   162:   if (suggestedProducts.length < 4) {
   163:     const { data: sameCategory } = await supabase
   164:       .from("products")
@@ -378,7 +378,7 @@ Source excerpts matching product queries, category filters and ordering:
 ```text
    11: import { getHomepageBanners } from "@/lib/shop/homepage-banners";
    12: import { parseDiwaliSaleMosaicConfig } from "@/lib/shop/diwali-sale-mosaic";
-   13: 
+   13:
    14: import {
    15:   getCategoryBanners,
    16: } from "@/lib/shop/category-banners";
@@ -388,20 +388,20 @@ Source excerpts matching product queries, category filters and ordering:
    20: import SharedProductCard from "@/components/shop/ProductCard";
 ```
 ```text
-   26: 
+   26:
    27: type ProductImage = {
    28:   image_url: string;
    29:   alt_text: string | null;
    30:   display_order: number;
    31: };
-   32: 
+   32:
    33: type Product = {
    34:   id: string;
    35:   category_id: string | null;
 ```
 ```text
    98:     }
-   99: 
+   99:
   100:     const { data: bulkProducts, error: bulkProductsError } =
   101:       await supabase
   102:         .from("products")
@@ -429,7 +429,7 @@ Source excerpts matching product queries, category filters and ordering:
   123:           nullsFirst: false,
   124:         })
   125:         .order("created_at", { ascending: false });
-  126: 
+  126:
   127:     if (bulkProductsError) {
   128:       console.error(
   129:         "Corporate & Bulk products fetch error:",
@@ -439,10 +439,10 @@ Source excerpts matching product queries, category filters and ordering:
   169:       </main>
   170:     );
   171:   }
-  172: 
+  172:
   173:   const categoryBannersPromise = getCategoryBanners();
   174: const homepageBannersPromise = getHomepageBanners();
-  175: 
+  175:
   176:   const [
   177:     navCards,
   178:     videos,
@@ -450,7 +450,7 @@ Source excerpts matching product queries, category filters and ordering:
 ```text
   198:     const giftingBanner = homepageSectionMap.gifting_banner;
   199:     const storyBanner = homepageSectionMap.story_banner;
-  200: 
+  200:
   201:   const { data, error } = await supabase
   202:     .from("products")
   203:     .select(`
@@ -481,7 +481,7 @@ Source excerpts matching product queries, category filters and ordering:
   227:     `)
   228:     .eq("is_active", true)
   229:     .order("display_order", { ascending: true, nullsFirst: false }).order("created_at", { ascending: false });
-  230: 
+  230:
 ```
 ```text
   269:                 <SharedProductCard
@@ -496,25 +496,25 @@ Source excerpts matching product queries, category filters and ordering:
   278:             <div className="rounded-[1.5rem] border border-[#D2B48C]/40 bg-white px-6 py-16 text-center">
 ```
 ```text
-  320: 
+  320:
   321:   const mostLovedProducts = products.slice(0, 6);
-  322: 
+  322:
   323:   const categoryBannerById = new Map(
   324:     categoryBanners.map((banner) => [banner.category_id, banner]),
   325:   );
-  326: 
+  326:
   327:   const homepageCategoryRows = categories
   328:     .map((category, index) => ({
   329:       category,
 ```
 ```text
   348:         : null;
-  349: 
+  349:
   350:       const resolvedCategoryId =
   351:         card.type === "subcategory"
   352:           ? subcategory?.category_id ?? null
   353:           : card.categoryId;
-  354: 
+  354:
   355:       const productsForCard =
   356:         card.type === "subcategory" && card.subcategoryId
   357:           ? products
@@ -527,7 +527,7 @@ Source excerpts matching product queries, category filters and ordering:
   366:                   product.category_id === resolvedCategoryId,
   367:               )
   368:               .slice(0, 4);
-  369: 
+  369:
   370:       const hrefCategory =
   371:         card.type === "subcategory" && subcategory
 ```
@@ -535,25 +535,25 @@ Source excerpts matching product queries, category filters and ordering:
   430:   const packagingBagProducts = products
   431:     .filter((product) => getProductCategorySlug(product) === "packaging-bags")
   432:     .slice(0, 4);
-  433: 
+  433:
   434:     const getCategoryBannerForSlug = (slug: string) => {
   435:       const category = categories.find((item) => item.slug === slug);
-  436: 
+  436:
   437:       return category
   438:         ? categoryBannerById.get(category.id) ?? null
   439:         : null;
 ```
 ```text
-  441: 
+  441:
   442:     const laptopBagBanner = getCategoryBannerForSlug("hand-bags");
   443:     const hamperBagBanner = getCategoryBannerForSlug("hamper-bags");
   444:     const packagingBagBanner =
   445:       getCategoryBannerForSlug("packaging-bags");
-  446: 
-  447: 
+  446:
+  447:
   448:   return (
   449:     <main className="shop-page">
-  450: 
+  450:
 ```
 
 ### app\shop\[category]\page.tsx
@@ -602,7 +602,7 @@ Source excerpts matching product queries, category filters and ordering:
   158:               b.display_order
   159:           )
   160:         : [];
-  161: 
+  161:
   162:       return {
 ```
 
@@ -635,11 +635,11 @@ Source excerpts matching product queries, category filters and ordering:
   134:   // =====================================================
   135:   // 3. VERIFY CATEGORY → SUBCATEGORY RELATIONSHIP
   136:   // =====================================================
-  137: 
+  137:
   138:   if (subcategoryData.category_id !== categoryData.id) {
   139:     notFound();
   140:   }
-  141: 
+  141:
   142:   // =====================================================
   143:   // 4. FETCH PRODUCTS
 ```
@@ -668,7 +668,7 @@ Source excerpts matching product queries, category filters and ordering:
   172:     .order("display_order", { ascending: true, nullsFirst: false }).order("created_at", { ascending: false });
 ```
 ```text
-  215: 
+  215:
   216:       const images = Array.isArray(product.product_images)
   217:         ? [...product.product_images].sort(
   218:             (a, b) =>
@@ -676,7 +676,7 @@ Source excerpts matching product queries, category filters and ordering:
   220:               (b.display_order ?? 0)
   221:           )
   222:         : [];
-  223: 
+  223:
   224:       return {
 ```
 
@@ -688,7 +688,7 @@ Source excerpts matching product queries, category filters and ordering:
    21:   alt_text: string | null;
    22:   display_order: number | null;
    23: };
-   24: 
+   24:
    25: type ProductData = {
    26:   id: string;
    27:   name: string;
@@ -702,32 +702,32 @@ Source excerpts matching product queries, category filters and ordering:
    14:   slug: string;
    15:   category_id: string | null;
    16: };
-   17: 
+   17:
    18: type Props = {
    19:   categories: Category[];
    20:   products: Product[];
 ```
 ```text
   104:     if (!product) return;
-  105: 
+  105:
   106:     setForm((current) => ({
   107:       ...current,
   108:       categoryId: product.category_id ?? "",
   109:       productId: product.id,
   110:     }));
-  111: 
+  111:
   112:     setMoreOpen(true);
   113:   }, [preselectedProductId, products]);
 ```
 ```text
   115:   const filteredProducts = useMemo(() => {
   116:     if (!form.categoryId) return products;
-  117: 
+  117:
   118:     return products.filter(
   119:       (product) => product.category_id === form.categoryId
   120:     );
   121:   }, [products, form.categoryId]);
-  122: 
+  122:
   123:   function updateField(
   124:     field: Exclude<keyof typeof form, "planning">,
 ```
@@ -740,7 +740,7 @@ Source excerpts matching product queries, category filters and ordering:
    34:   slug: string;
    35:   category_id: string;
    36: };
-   37: 
+   37:
    38: type Props = {
    39:   products: Product[];
    40:   categories: Category[];
@@ -748,12 +748,12 @@ Source excerpts matching product queries, category filters and ordering:
 ```text
    58:   const availableSubcategories = useMemo(() => {
    59:     if (category === "all") return subcategories;
-   60: 
+   60:
    61:     return subcategories.filter(
    62:       (item) => item.category_id === category
    63:     );
    64:   }, [category, subcategories]);
-   65: 
+   65:
    66:   const filteredProducts = useMemo(() => {
    67:     const query = search.trim().toLowerCase();
 ```
@@ -772,13 +772,13 @@ Source excerpts matching product queries, category filters and ordering:
 
 ### components\shop\DiwaliSaleMosaic.tsx
 ```text
-    6: 
+    6:
     7: type CatalogProductImage = {
     8:   image_url: string;
     9:   alt_text: string | null;
    10:   display_order: number;
    11: };
-   12: 
+   12:
    13: type CatalogProduct = {
    14:   id: string;
    15:   category_id: string | null;
@@ -790,14 +790,14 @@ Source excerpts matching product queries, category filters and ordering:
    58:     .filter((image) => typeof image.image_url === "string" && image.image_url.trim())
    59:     .sort((a, b) => a.display_order - b.display_order)[0] ?? null;
    60: }
-   61: 
+   61:
    62: function formatPrice(price: number): string {
    63:   return `₹${Math.round(price).toLocaleString("en-IN")}`;
    64: }
 ```
 ```text
   160:     }
-  161: 
+  161:
   162:     const keywords = SLOT_KEYWORDS[index];
   163:     const available = products.filter((product) => !used.has(product.id));
   164:     const outsideToteCategory = available.filter((product) => product.category_id !== excludedCategoryId);
@@ -810,7 +810,7 @@ Source excerpts matching product queries, category filters and ordering:
 ```text
   191:     categories.find((category) => category.name.trim().toLowerCase() === "tote bags") ??
   192:     categories.find((category) => category.name.toLowerCase().includes("tote"));
-  193: 
+  193:
   194:   const toteProducts = toteCategory
   195:     ? products.filter((product) => product.category_id === toteCategory.id)
   196:     : [];
@@ -834,13 +834,13 @@ Source excerpts matching product queries, category filters and ordering:
 
 ### components\shop\ProductCard.tsx
 ```text
-   10: 
+   10:
    11: type ProductCardImage = {
    12:   image_url: string;
    13:   alt_text?: string | null;
    14:   display_order?: number | null;
    15: };
-   16: 
+   16:
    17: export type SharedProductCardProduct = {
    18:   id: string;
    19:   name: string;
@@ -860,13 +860,13 @@ Source excerpts matching product queries, category filters and ordering:
 
 ### components\shop\ShopProductGrid.tsx
 ```text
-    5: 
+    5:
     6: type ProductImage = {
     7:   image_url: string;
     8:   alt_text: string | null;
     9:   display_order: number;
    10: };
-   11: 
+   11:
    12: type Category = {
    13:   id: string;
    14:   name: string;
@@ -878,7 +878,7 @@ Source excerpts matching product queries, category filters and ordering:
    70:         (a, b) =>
    71:           a.display_order - b.display_order
    72:       );
-   73: 
+   73:
    74:       if (!categoryMap.has(category.id)) {
    75:         categoryMap.set(category.id, {
    76:           id: category.id,
@@ -891,7 +891,7 @@ Source excerpts matching product queries, category filters and ordering:
   205:                 a.display_order -
   206:                 b.display_order
   207:             );
-  208: 
+  208:
   209:             const primaryImage = images[0];
   210:             const secondaryImage = images[1];
 ```
@@ -899,7 +899,7 @@ Source excerpts matching product queries, category filters and ordering:
 ### components\storefront\GlobalStorefrontHeader.tsx
 ```text
    11: };
-   12: 
+   12:
    13: type Subcategory = {
    14:   id: string;
    15:   category_id: string;
@@ -913,7 +913,7 @@ Source excerpts matching product queries, category filters and ordering:
 ### components\storefront\TwoDoorsHeader.tsx
 ```text
    14: };
-   15: 
+   15:
    16: type StoreSubcategory = {
    17:   id: string;
    18:   category_id: string;
@@ -951,7 +951,7 @@ Source excerpts matching product queries, category filters and ordering:
 ### lib\shop\category-banners.ts
 ```text
     1: import { createClient } from "@/lib/supabase/server";
-    2: 
+    2:
     3: export type CategoryBanner = {
     4:   id: string;
     5:   category_id: string;
@@ -959,30 +959,30 @@ Source excerpts matching product queries, category filters and ordering:
     7:   mobile_image_url: string | null;
     8:   alt_text: string | null;
     9: };
-   10: 
+   10:
 ```
 ```text
    12:   const supabase = await createClient();
-   13: 
+   13:
    14:   const { data, error } = await supabase
    15:     .from("category_banners")
    16:     .select("id, category_id, image_url, mobile_image_url, alt_text")
    17:     .eq("is_active", true)
    18:     .order("created_at", { ascending: true });
-   19: 
+   19:
    20:   if (error) {
    21:     console.error("Category banner fetch error:", error);
 ```
 ```text
-   24: 
+   24:
    25:   return (data ?? []) as CategoryBanner[];
    26: }
-   27: 
+   27:
    28: export async function getCategoryBanner(
    29:   categoryId: string
    30: ): Promise<CategoryBanner | null> {
    31:   const supabase = await createClient();
-   32: 
+   32:
    33:   const { data, error } = await supabase
 ```
 
@@ -1007,7 +1007,7 @@ Source excerpts matching product queries, category filters and ordering:
    19:     )
    20:     .eq("is_active", true)
    21:     .order("slot", { ascending: true });
-   22: 
+   22:
    23:   if (error) {
    24:     console.error("Homepage banner fetch error:", error);
    25:     return [];
@@ -1018,7 +1018,7 @@ Source excerpts matching product queries, category filters and ordering:
 ```text
   197:               ? card.slot
   198:               : index + 1;
-  199: 
+  199:
   200:           const categoryId =
   201:             typeof (card.categoryId ?? card.category_id) ===
   202:             "string"
@@ -1028,7 +1028,7 @@ Source excerpts matching product queries, category filters and ordering:
   206:               : null;
 ```
 ```text
-  207: 
+  207:
   208:           const subcategoryId =
   209:             typeof (
   210:               card.subcategoryId ??
@@ -1047,7 +1047,7 @@ Source excerpts matching product queries, category filters and ordering:
    33:     )
    34:     .eq("is_active", true)
    35:     .order("display_order", { ascending: true });
-   36: 
+   36:
    37:   if (error) {
    38:     console.error(
    39:       `Failed to load homepage sections: ${error.message}`
@@ -1061,7 +1061,7 @@ Source excerpts matching product queries, category filters and ordering:
    19:     .eq("media_type", "video")
    20:     .eq("is_active", true)
    21:     .order("created_at", { ascending: false });
-   22: 
+   22:
    23:   if (error) {
    24:     console.error(
    25:       `Failed to load storefront videos: ${error.message}`
@@ -1076,10 +1076,10 @@ Source excerpts matching product queries, category filters and ordering:
     8:   href: string | null;
     9:   display_order: number;
    10: };
-   11: 
+   11:
    12: export async function getStorefrontNavCards() {
    13:   const supabase = await createClient();
-   14: 
+   14:
 ```
 ```text
    19:       card_type,
@@ -1090,7 +1090,7 @@ Source excerpts matching product queries, category filters and ordering:
    24:     `)
    25:     .eq("is_active", true)
    26:     .order("display_order", { ascending: true });
-   27: 
+   27:
    28:   if (error) {
 ```
 
@@ -1110,7 +1110,7 @@ Source excerpts matching product queries, category filters and ordering:
 ```text
    19:       .eq("is_active", true)
    20:       .order("name", { ascending: true }),
-   21: 
+   21:
    22:     supabase
    23:       .from("subcategories")
    24:       .select(`
@@ -1127,32 +1127,32 @@ Source excerpts matching product queries, category filters and ordering:
    33:       .order("display_order", { ascending: true })
    34:       .order("name", { ascending: true }),
    35:   ]);
-   36: 
+   36:
    37:   if (categoriesError) {
    38:     throw new Error(
 ```
 
 ### supabase\migrations\202609060001_create_storefront_media_cms.sql
 ```text
-   55: 
+   55:
    56:   media_id uuid references public.storefront_media(id)
    57:     on delete set null,
-   58: 
+   58:
    59:   display_order integer not null default 0,
-   60: 
+   60:
    61:   is_active boolean not null default true,
-   62: 
+   62:
    63:   created_at timestamptz not null default now(),
-   64: 
+   64:
 ```
 ```text
    66: );
-   67: 
-   68: 
+   67:
+   68:
    69: create index if not exists homepage_sections_order_idx
    70:   on public.homepage_sections (is_active, display_order);
-   71: 
-   72: 
+   71:
+   72:
    73: -- ============================================================
    74: -- UPDATED_AT TRIGGER
    75: -- ============================================================
@@ -1165,27 +1165,27 @@ Source excerpts matching product queries, category filters and ordering:
   258:   display_order
   259: )
   260: values
-  261: 
+  261:
   262: (
   263:   'hero',
 ```
 
 ### supabase\migrations\20260906_create_storefront_nav_cards.sql
 ```text
-    3: 
+    3:
     4:   card_type text not null
     5:     check (card_type in ('category', 'subcategory', 'product', 'custom')),
-    6: 
+    6:
     7:   category_id uuid references public.categories(id) on delete cascade,
     8:   subcategory_id uuid references public.subcategories(id) on delete cascade,
     9:   product_id uuid references public.products(id) on delete cascade,
-   10: 
+   10:
    11:   title text not null,
    12:   image_url text,
 ```
 ```text
    19:   updated_at timestamptz not null default now(),
-   20: 
+   20:
    21:   constraint storefront_nav_cards_source_check
    22:     check (
    23:       (card_type = 'category' and category_id is not null and subcategory_id is null and product_id is null)
@@ -1198,27 +1198,27 @@ Source excerpts matching product queries, category filters and ordering:
 ```text
    30:     )
    31: );
-   32: 
+   32:
    33: create index if not exists storefront_nav_cards_order_idx
    34:   on public.storefront_nav_cards (is_active, display_order);
-   35: 
+   35:
    36: create index if not exists storefront_nav_cards_category_idx
    37:   on public.storefront_nav_cards (category_id);
-   38: 
+   38:
    39: create index if not exists storefront_nav_cards_subcategory_idx
 ```
 
 ### supabase\migrations\202609080001_create_bulk_order_enquiries.sql
 ```text
     6:   email text,
-    7: 
+    7:
     8:   business_name text,
-    9: 
+    9:
    10:   category_id uuid references public.categories(id) on delete set null,
    11:   product_id uuid references public.products(id) on delete set null,
-   12: 
+   12:
    13:   quantity integer not null check (quantity > 0),
-   14: 
+   14:
    15:   purpose text not null,
 ```
 
@@ -1226,32 +1226,32 @@ Source excerpts matching product queries, category filters and ordering:
 ```text
     1: create table if not exists public.category_banners (
     2:   id uuid primary key default gen_random_uuid(),
-    3: 
+    3:
     4:   category_id uuid not null
     5:     references public.categories(id)
     6:     on delete cascade,
-    7: 
+    7:
     8:   image_url text not null,
     9:   alt_text text,
 ```
 ```text
    12:   created_at timestamptz not null default now(),
    13:   updated_at timestamptz not null default now(),
-   14: 
+   14:
    15:   constraint category_banners_category_unique
    16:     unique (category_id)
    17: );
-   18: 
+   18:
    19: create index if not exists category_banners_active_category_idx
    20:   on public.category_banners (is_active, category_id);
-   21: 
+   21:
 ```
 
 ### supabase\migrations\202609300002_add_product_short_description.sql
 ```text
     1: alter table public.products
     2:   add column if not exists short_description text;
-    3: 
+    3:
     4: create or replace function public.create_product_with_inventory_with_short_description(
     5:   p_category_id uuid,
     6:   p_subcategory_id uuid,
@@ -1263,7 +1263,7 @@ Source excerpts matching product queries, category filters and ordering:
 ```text
    26:     raise exception 'Not authorized';
    27:   end if;
-   28: 
+   28:
    29:   new_product_id := public.create_product_with_inventory(
    30:     p_category_id,
    31:     p_subcategory_id,
