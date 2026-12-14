@@ -7,7 +7,8 @@
                     "build":  "next build",
                     "start":  "next start",
                     "lint":  "eslint",
-                    "setup:client":  "node scripts/initialize-client.mjs"
+                    "setup:client":  "node scripts/initialize-client.mjs",
+                    "test:client-setup":  "npx --yes supabase@3.6.0 test db --local"
                 },
     "dependencies":  {
                          "@supabase/ssr":  "^0.12.7",

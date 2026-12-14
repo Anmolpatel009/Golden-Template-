@@ -1,0 +1,70 @@
+name: QUICKCOM Client Initialization E2E
+
+on:
+  push:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quickcom-client-init-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  client-initialization-e2e:
+    name: QUICKCOM Client Initialization E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v3
+        with:
+          version: 3.6.0
+
+      - name: Start disposable Supabase and generate lockfile if needed
+        shell: bash
+        run: |
+          if [ -s supabase/supabase.lock ]; then
+            echo "Using committed Supabase service lockfile."
+            supabase start
+          else
+            echo "Generating first-run Supabase service lockfile."
+            env -u CI supabase start
+          fi
+
+          test -s supabase/supabase.lock
+
+      - name: Run actual fresh-client initializer
+        run: npm run setup:client -- --ci --local
+
+      - name: Verify database initialization
+        run: npm run test:client-setup
+
+      - name: Stop disposable Supabase
+        if: always()
+        run: supabase stop --no-backup || true
+
+      - name: Upload Supabase lockfile
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quickcom-supabase-lock
+          path: supabase/supabase.lock
+          if-no-files-found: warn
