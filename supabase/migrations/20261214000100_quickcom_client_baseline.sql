@@ -453,7 +453,7 @@ RETURNS integer
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = ''
-AS $function$;
+AS $function$
 DECLARE
   current_quantity integer;
   current_reserved_quantity integer;
@@ -543,7 +543,7 @@ CREATE OR REPLACE FUNCTION public.admin_catalog_reset_preview()
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO ''
-AS $function$;
+AS $function$
 BEGIN
   IF auth.uid() IS NULL OR NOT public.is_admin() THEN
     RAISE EXCEPTION 'Admin access required' USING ERRCODE = '42501';
@@ -579,7 +579,7 @@ CREATE OR REPLACE FUNCTION public.admin_create_product_with_inventory(p_category
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO ''
-AS $function$;
+AS $function$
 DECLARE
   v_product_id uuid;
   v_global_order integer;
@@ -736,7 +736,7 @@ CREATE OR REPLACE FUNCTION public.admin_import_products_batch(p_rows jsonb)
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO ''
-AS $function$;
+AS $function$
 DECLARE
   v_item jsonb;
   v_results jsonb := '[]'::jsonb;
@@ -895,7 +895,7 @@ CREATE OR REPLACE FUNCTION public.admin_reorder_category_products(p_category_id 
  RETURNS integer
  LANGUAGE plpgsql
  SET search_path TO ''
-AS $function$;
+AS $function$
 DECLARE
     v_locked_category_id uuid;
     v_category_count integer;
@@ -975,7 +975,7 @@ CREATE OR REPLACE FUNCTION public.admin_reorder_global_products(p_product_ids uu
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO ''
-AS $function$;
+AS $function$
 DECLARE
   v_expected_count integer;
   v_requested_count integer;
@@ -1054,7 +1054,7 @@ CREATE OR REPLACE FUNCTION public.admin_reset_catalog(p_expected_products intege
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO ''
-AS $function$;
+AS $function$
 DECLARE
   v_products integer;
   v_categories integer;
@@ -1197,7 +1197,7 @@ CREATE OR REPLACE FUNCTION public.admin_transition_order_status(p_order_id uuid,
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO ''
-AS $function$;
+AS $function$
 DECLARE
   v_order public.orders%ROWTYPE;
   v_item record;
@@ -1376,7 +1376,7 @@ CREATE OR REPLACE FUNCTION public.attach_razorpay_order_id(p_order_id uuid, p_ra
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$;
+AS $function$
 declare
   v_user_id uuid;
   v_status text;
@@ -1448,7 +1448,7 @@ CREATE OR REPLACE FUNCTION public.calculate_checkout_pricing(p_items jsonb, p_pr
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$;
+AS $function$
 declare
   v_config jsonb := '{}'::jsonb;
   v_item jsonb;
@@ -1578,7 +1578,7 @@ CREATE OR REPLACE FUNCTION public.cancel_pending_online_order(p_order_id uuid, p
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$;
+AS $function$
 declare
   v_order_user_id uuid;
   v_status text;
@@ -1643,7 +1643,7 @@ CREATE OR REPLACE FUNCTION public.create_order(p_items jsonb, p_shipping jsonb)
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$;
+AS $function$
 declare
   v_order_id uuid;
   v_user_id uuid;
@@ -1812,7 +1812,7 @@ CREATE OR REPLACE FUNCTION public.create_order_with_payment(p_items jsonb, p_shi
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$;
+AS $function$
 declare
   v_order_id uuid;
   v_pricing jsonb;
@@ -1841,7 +1841,7 @@ CREATE OR REPLACE FUNCTION public.create_order_with_payment_legacy(p_items jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$;
+AS $function$
 declare
   v_order_id uuid;
   v_user_id uuid;
@@ -2040,7 +2040,7 @@ CREATE OR REPLACE FUNCTION public.create_product_with_inventory(p_category_id uu
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$;
+AS $function$
 DECLARE
     new_product_id uuid;
 BEGIN
@@ -2095,7 +2095,7 @@ CREATE OR REPLACE FUNCTION public.create_product_with_inventory_with_short_descr
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$;
+AS $function$
 declare
   new_product_id uuid;
 begin
@@ -2129,7 +2129,7 @@ CREATE OR REPLACE FUNCTION public.fail_online_order_from_webhook(p_order_id uuid
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$;
+AS $function$
 declare
   v_status text;
   v_payment_status text;
@@ -2195,7 +2195,7 @@ CREATE OR REPLACE FUNCTION public.gt_publish_storefront_config()
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$;
+AS $function$
 declare
   v_config jsonb;
   v_published_at timestamptz := now();
@@ -2233,7 +2233,7 @@ CREATE OR REPLACE FUNCTION public.is_admin()
  LANGUAGE sql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$;
+AS $function$
   SELECT EXISTS (
     SELECT 1
     FROM public.admin_users
@@ -2246,7 +2246,7 @@ CREATE OR REPLACE FUNCTION public.reset_catalog()
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$;
+AS $function$
 DECLARE
   v_products bigint;
   v_categories bigint;
@@ -2323,7 +2323,7 @@ $function$;
 CREATE OR REPLACE FUNCTION public.set_bulk_order_enquiry_updated_at()
  RETURNS trigger
  LANGUAGE plpgsql
-AS $function$;
+AS $function$
 begin
   new.updated_at = now();
   return new;
@@ -2333,7 +2333,7 @@ $function$;
 CREATE OR REPLACE FUNCTION public.set_wedding_return_gift_enquiry_updated_at()
  RETURNS trigger
  LANGUAGE plpgsql
-AS $function$;
+AS $function$
 begin
   new.updated_at = now();
   return new;
@@ -2343,7 +2343,7 @@ $function$;
 CREATE OR REPLACE FUNCTION public.update_storefront_cms_updated_at()
  RETURNS trigger
  LANGUAGE plpgsql
-AS $function$;
+AS $function$
 begin
   new.updated_at = now();
   return new;

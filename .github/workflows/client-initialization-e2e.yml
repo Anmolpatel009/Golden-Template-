@@ -1,0 +1,121 @@
+name: QUICKCOM Client Initialization E2E
+
+on:
+  push:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quickcom-client-init-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  client-initialization-e2e:
+    name: QUICKCOM Client Initialization E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v3
+        with:
+          version: 3.6.0
+
+      - name: Start disposable Supabase stack
+        shell: bash
+        run: |
+          if [ -s supabase/supabase.lock ]; then
+            echo "Using pinned Supabase service versions."
+            supabase start
+          else
+            echo "No lockfile found. Using bundled Supabase CLI service versions."
+            env -u CI supabase start
+          fi
+
+      - name: Export local Supabase credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          ENV_FILE="$RUNNER_TEMP/supabase-local.env"
+
+          supabase status -o env > "$ENV_FILE"
+
+          node - "$ENV_FILE" <<'NODE'
+          const fs = require("node:fs");
+          const file = process.argv[2];
+          const allowed = new Set([
+            "API_URL",
+            "PUBLISHABLE_KEY",
+            "ANON_KEY",
+            "SERVICE_ROLE_KEY",
+            "SECRET_KEY"
+          ]);
+
+          const values = {};
+
+          for (const line of fs.readFileSync(file, "utf8").split(/\r?\n/)) {
+            const match = line.trim().match(/^([A-Z][A-Z0-9_]*)=(.*)$/);
+            if (!match || !allowed.has(match[1])) continue;
+
+            let value = match[2].trim();
+
+            if (
+              (value.startsWith('"') && value.endsWith('"')) ||
+              (value.startsWith("'") && value.endsWith("'"))
+            ) {
+              value = value.slice(1, -1);
+            }
+
+            values[match[1]] = value;
+          }
+
+          const url = new URL(values.API_URL || "");
+
+          if (
+            url.protocol !== "http:" ||
+            !["127.0.0.1", "localhost", "[::1]"].includes(url.hostname)
+          ) {
+            throw new Error("Refusing non-loopback Supabase API URL.");
+          }
+
+          if (!values.PUBLISHABLE_KEY && !values.ANON_KEY) {
+            throw new Error("Local publishable/anon key missing.");
+          }
+
+          if (!values.SERVICE_ROLE_KEY && !values.SECRET_KEY) {
+            throw new Error("Local service-role/secret key missing.");
+          }
+
+          for (const [key, value] of Object.entries(values)) {
+            fs.appendFileSync(process.env.GITHUB_ENV, `${key}=${value}\n`);
+          }
+
+          fs.unlinkSync(file);
+          console.log("Local Supabase environment exported and validated.");
+          NODE
+      - name: Run actual fresh-client initializer
+        run: npm run setup:client -- --ci --local
+
+      - name: Verify fresh-client database
+        run: npm run test:client-setup
+
+      - name: Stop disposable Supabase stack
+        if: always()
+        run: supabase stop --no-backup || true
