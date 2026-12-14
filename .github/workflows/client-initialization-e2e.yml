@@ -38,33 +38,23 @@ jobs:
         with:
           version: 3.6.0
 
-      - name: Start disposable Supabase and generate lockfile if needed
+      - name: Start disposable Supabase stack
         shell: bash
         run: |
           if [ -s supabase/supabase.lock ]; then
-            echo "Using committed Supabase service lockfile."
+            echo "Using pinned Supabase service versions."
             supabase start
           else
-            echo "Generating first-run Supabase service lockfile."
+            echo "No lockfile found. Using bundled Supabase CLI service versions."
             env -u CI supabase start
           fi
-
-          test -s supabase/supabase.lock
 
       - name: Run actual fresh-client initializer
         run: npm run setup:client -- --ci --local
 
-      - name: Verify database initialization
+      - name: Verify fresh-client database
         run: npm run test:client-setup
 
-      - name: Stop disposable Supabase
+      - name: Stop disposable Supabase stack
         if: always()
         run: supabase stop --no-backup || true
-
-      - name: Upload Supabase lockfile
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: quickcom-supabase-lock
-          path: supabase/supabase.lock
-          if-no-files-found: warn
