@@ -179,18 +179,50 @@ async function runLocalCiSetup(baselinePath, envPath) {
   console.log("\nQUICKCOM — Fresh Client Acceptance Test (LOCAL ONLY)\n");
   console.log("Safety: this mode accepts loopback URLs only and never links or pushes to a hosted Supabase project.");
 
-  const status = runCapture(["status", "--env"]);
-  if (status.status !== 0) {
-    throw new Error("Local Supabase is not running. Start it with `npx supabase@3.6.0 start` before running this test.");
+  let statusEnvOutput = "";
+
+  const exportedApiUrl = process.env.API_URL;
+  const exportedPublishableKey =
+    process.env.PUBLISHABLE_KEY ?? process.env.ANON_KEY;
+  const exportedServiceRoleKey =
+    process.env.SERVICE_ROLE_KEY ?? process.env.SECRET_KEY;
+
+  if (exportedApiUrl && exportedPublishableKey && exportedServiceRoleKey) {
+    statusEnvOutput = [
+      `API_URL=${exportedApiUrl}`,
+      `PUBLISHABLE_KEY=${exportedPublishableKey}`,
+      `SERVICE_ROLE_KEY=${exportedServiceRoleKey}`,
+    ].join("\n");
+
+    console.log("Using local Supabase credentials exported by GitHub Actions.");
+  } else {
+    const status = runCapture(["status", "-o", "env"]);
+
+    if (status.status !== 0) {
+      const diagnostic = [status.stderr, status.stdout]
+        .filter(Boolean)
+        .join("\n")
+        .trim();
+
+      throw new Error(
+        `Could not read local Supabase status. ${diagnostic || "No CLI diagnostics were returned."}`
+      );
+    }
+
+    statusEnvOutput = status.stdout;
   }
 
-  const apiUrl = assertLocalApiUrl(parseEnvValue(status.stdout, "API_URL"));
+  const apiUrl = assertLocalApiUrl(
+    parseEnvValue(statusEnvOutput, "API_URL")
+  );
+
   const publishableKey =
-    parseEnvValue(status.stdout, "PUBLISHABLE_KEY") ??
-    parseEnvValue(status.stdout, "ANON_KEY");
+    parseEnvValue(statusEnvOutput, "PUBLISHABLE_KEY") ??
+    parseEnvValue(statusEnvOutput, "ANON_KEY");
+
   const serviceRoleKey =
-    parseEnvValue(status.stdout, "SERVICE_ROLE_KEY") ??
-    parseEnvValue(status.stdout, "SECRET_KEY");
+    parseEnvValue(statusEnvOutput, "SERVICE_ROLE_KEY") ??
+    parseEnvValue(statusEnvOutput, "SECRET_KEY");
 
   if (!isPublicSupabaseKey(publishableKey)) {
     throw new Error("Supabase local status did not return a valid publishable/anon key.");
